@@ -1,0 +1,74 @@
+== System ==
+Mon Dec  7 12:25:11 PM IST 2026
+Mon Dec  7 12:25:11 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce GTX 1650        Off |   00000000:01:00.0  On |                  N/A |
+| N/A   39C    P8              3W /   50W |      52MiB /   4096MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            3873      G   /usr/bin/gnome-shell                      2MiB |
++-----------------------------------------------------------------------------------------+
+Cuda compilation tools, release 13.4, V13.4.92
+Build cuda_13.4.r13.4/compiler.38855100_0
+
+== Run 1: 100 small images (512x512), 4 streams ==
+GPU: NVIDIA GeForce GTX 1650 (compute capability 7.5, 16 SMs, 3.6 GiB)
+Images: 100  (26.2 MP total, largest 262144 pixels)
+Streams: 4  Blur kernel: tiled  Edge threshold: 0
+
+=== GPU batch result ===
+Processed 100 images in 36.07 ms  (2772.2 images/s, 726.7 MP/s)
+verify synthetic_0000           blur: 0  edges: 0  equalized: 0 mismatching px
+verify synthetic_0001           blur: 0  edges: 0  equalized: 0 mismatching px
+verify synthetic_0002           blur: 0  edges: 0  equalized: 0 mismatching px
+verify synthetic_0003           blur: 0  edges: 0  equalized: 0 mismatching px
+verify synthetic_0004           blur: 0  edges: 0  equalized: 0 mismatching px
+verify synthetic_0005           blur: 0  edges: 0  equalized: 0 mismatching px
+verify synthetic_0006           blur: 0  edges: 0  equalized: 0 mismatching px
+verify synthetic_0007           blur: 0  edges: 0  equalized: 0 mismatching px
+Verification: PASS (8 images checked)
+CPU baseline (1 thread): 1223.63 ms  ->  GPU speed-up 33.9x
+Saved 8 result sets to 'output'
+Per-image timings written to 'logs/batch_small_timings.csv'
+
+== Run 2: 4 large images (4096x4096), 2 streams ==
+GPU: NVIDIA GeForce GTX 1650 (compute capability 7.5, 16 SMs, 3.6 GiB)
+Images: 4  (67.1 MP total, largest 16777216 pixels)
+Streams: 2  Blur kernel: tiled  Edge threshold: 0
+
+=== GPU batch result ===
+Processed 4 images in 154.19 ms  (25.9 images/s, 435.2 MP/s)
+verify large_0000               blur: 0  edges: 0  equalized: 0 mismatching px
+Verification: PASS (1 images checked)
+CPU baseline (1 thread): 3354.77 ms  ->  GPU speed-up 21.8x
+Saved 2 result sets to 'output_large'
+Per-image timings written to 'logs/batch_large_timings.csv'
+
+== Kernel benchmark: naive vs shared-memory blur (4096x4096) ==
+GPU: NVIDIA GeForce GTX 1650 (compute capability 7.5, 16 SMs, 3.6 GiB)
+Blur kernel benchmark on 4096x4096 image, 200 launches each
+naive blur (global memory): 2.1430 ms / launch
+tiled blur (shared memory): 1.6344 ms / launch
+speed-up: 1.31x   outputs identical: yes
+
+== Stream count sweep on the small batch ==
+-- streams=1
+Processed 100 images in 53.16 ms  (1881.0 images/s, 493.1 MP/s)
+-- streams=2
+Processed 100 images in 31.59 ms  (3165.3 images/s, 829.8 MP/s)
+-- streams=4
+Processed 100 images in 33.58 ms  (2978.3 images/s, 780.7 MP/s)
+-- streams=8
+Processed 100 images in 34.56 ms  (2893.7 images/s, 758.6 MP/s)

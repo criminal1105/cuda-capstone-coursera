@@ -1,0 +1,9 @@
+build/
+bin/
+# Large generated inputs / outputs: regenerate with ./run.sh
+data/input/
+data/large/
+output/
+output_large/
+logs/sweep_streams_*.csv
+__pycache__/
